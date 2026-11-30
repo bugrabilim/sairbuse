@@ -4,10 +4,14 @@ Duyguların Peşinde'nin sonraya kalan bütün işleri burada (Standartlar "Bekl
 
 ## Sahibe sorular
 - Uygulama 1.0.1 mobil derlemesi (`ios-yayin.yml`, macOS, yaklaşık 15 dakika) çalıştırılsın mı? (25 Kasım)
+- Mobil hazırlık (PR): Play beyanları, imzalı AAB iş akışı, gizlilikte platform bölümleri ve mağaza telifi main'e
+  birleştirilip sunucuya basılsın mı? Gizlilik sayfası değiştiği için Play'e gönderimden önce canlıda olmalı (30 Kasım)
 
 ## Sahipte
 - Search Console ve Bing Webmaster: https://duygularinpesinde.bumba.tr/sitemap.xml eklenmesi (8 Kasım)
-- Google Play: D-U-N-S ve Play Console hesabı, imza anahtarı; sonra kapalı test ve yayın (18 Ekim)
+- Google Play: hesap doğrulamasının bitmesi; sonra uygulama kaydı (`tr.bumba.duygularinpesinde`), yükleme anahtarı ve
+  dört GitHub sırrı, kapalı test için 12 test kullanıcısının Google adresi (depoya yazılmaz), AAB derlemesine onay
+  (`android-yayin.yml`, Linux, ~10 dakika); adımlar `uygulama/magaza/PLAY_CONSOLE.md` (18 Ekim; 30 Kasım)
 - Ses kayıtları: 30 şiirden 27'sinin insan sesiyle kaydı (9 Ekim)
 - Tarihsiz üç şiire (Aklımda, Sana bakarken, Karantina Günleri 1'in tarihi var ama yeri yok) tarih ve yer, biliniyorsa (Ekim 2026)
 - "Karantina Günleri 2"nin metni (Drive'da başlığı var, metni yok; Ekim 2026)
@@ -19,6 +23,8 @@ Duyguların Peşinde'nin sonraya kalan bütün işleri burada (Standartlar "Bekl
 - Uygulama 1.0.1 (App Store açıklamasındaki "Antigoni"): sahip derlemeyi onaylayınca yapıyı yükle (`ios-yayin.yml`),
   mağaza metinlerini yaz (`ios-magaza.yml`), başvuru öncesi kontrol listesini sahibine raporla, sonra incelemeye gönder
   (`ios-inceleme.yml` → `yapi-degistir`) (4 Kasım)
+- Google Play: hesap açılınca Play Console'u `PLAY_CONSOLE.md`'ye göre doldur, AAB'yi kapalı teste yükle, 14 günü izle,
+  üretim başvurusundan önce `KONTROL_LISTESI.md`'yi sahibine raporla (30 Kasım)
 - Yağmurlu cam, vapur salınımı gibi küçük dokunuşlar: öneri, sahibinin kararını bekliyor (PLAN.md §10.3)
 
 ## Başkasında

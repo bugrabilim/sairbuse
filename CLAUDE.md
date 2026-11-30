@@ -23,7 +23,7 @@ Bu proje Bumba Genel Standartlar'a tabidir. Metin tek yerde durur: https://bumba
 (düz metin). Kademeli oku ("Sürüm kuralı"): oturum başında başlık ve bölüm başlıkları, sürüm değiştiyse
 "Sürüm notları", işin dokunduğu bölüm işten önce, emin değilsen tamamı. Metni bu dosyaya kopyalama.
 Okunamazsa uydurma, sahibine bildir.
-Uygulanan sürüm: 5.44 (26 Kasım 2026). Daha yeni sürüm varsa "Sürüm notları"ndaki farkı uygula, sonra bu satırı güncelle.
+Uygulanan sürüm: 5.48 (29 Kasım 2026). Daha yeni sürüm varsa "Sürüm notları"ndaki farkı uygula, sonra bu satırı güncelle.
 Sunucuya basmanın (izlenen dala birleştirme ya da push, Coolify yayını) zamanı her seferinde sahibine sorulur.
 Ajan (alt ajan, iş akışı) gerekmedikçe kullanılmaz; kullanmadan önce plan (sayı, her ajanın işi, model, efor, süre,
 kullanım) sahibine mesajda gösterilir, sonra ayrı bir soruyla sorulur, açık onay beklenir; cevapsız soru onay
@@ -173,11 +173,18 @@ Yazılan depolar (5.32): yalnız `bugrabilim/sairbuse`. Başka depoda değişikl
   (Capacitor 8, paket `tr.bumba.duygularinpesinde`, yalnız dikey). `/siir/x/` → `siir/x/index.html` eşlemesi
   `MainActivity.java` → `DizinYonlendirici` (istek Capacitor'a gitmeden adres dosya adına çevrilir). Ekran açık kalır
   (`FLAG_KEEP_SCREEN_ON`). Tam saatli alarm izni kaldırıldı (Play politikası; Günün şiiri yaklaşık 09.00).
-  `npm run uygulama:android`; denetim `.github/workflows/android.yml` (APK + emülatörde deneme; yalnız elle, her çalıştırma sahibine sorulur, Linux). Google Play
-  yayını için Play Console hesabı ve imza anahtarı gerekiyor (`uygulama/README.md`).
-- **Mağaza hesapları** (Standartlar "Sabit bilgiler", 8 Kasım 2026): Apple Developer hesabı var; Google Play için
-  D-U-N-S bekleniyor, hesap açılana kadar Android uygulaması gönderilemez. Derleme, yükleme ve başvuru: Standartlar
-  "Mobil yayın (iOS ve Android)"; başvurudan önce kontrol listesi sahibine raporlanır.
+  `npm run uygulama:android`; denetim `.github/workflows/android.yml` (APK + emülatörde deneme; yalnız elle, her çalıştırma sahibine sorulur, Linux).
+  Google Play yayını: imzalı AAB `.github/workflows/android-yayin.yml` (yalnız elle, her çalıştırma sahibine sorulur; yükleme
+  anahtarı dört GitHub sırrında, Play App Signing açık), beyanlar `uygulama/magaza/PLAY_CONSOLE.md` (mağaza sayfası, Data
+  safety "veri toplanmıyor", IARC, izinler, kapalı test planı), görseller `scripts/uygulama/play-gorseller.py` →
+  `uygulama/magaza/play/`, kontrol listesi `uygulama/magaza/KONTROL_LISTESI.md` (30 Kasım 2026).
+- **Mağaza hesapları** (Standartlar "Sabit bilgiler", 5.48, 29 Kasım 2026): Apple ve Google Play hesapları bütün Bumba
+  ürünleri için ortak, ürüne ayrı hesap açılmaz. Google Play Console açıldı (kişisel hesap, geliştirici adı "Bumba
+  Group"); doğrulaması sürüyor, bitene kadar gönderim sahibine sorulur; ilk üretim yayınından önce 12 kişiyle 14 gün
+  kapalı test. Hesap e-postası, kimlikler, satıcı bilgisi ve test kullanıcılarının adresleri depoya yazılmaz. Mağazadaki
+  telif sitenin telifidir: "2008 Duyguların Peşinde" (`metinler.json` → `telif`; 1.0'da eski telif kaldı, 1.0.1'le
+  düzelir). Derleme, yükleme ve başvuru: Standartlar "Mobil yayın (iOS ve Android)"; başvurudan önce
+  `uygulama/magaza/KONTROL_LISTESI.md` sahibine maddeleriyle raporlanır.
 
 ## Sunucu ve yayın
 

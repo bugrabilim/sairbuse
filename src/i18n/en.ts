@@ -286,7 +286,7 @@ export const en: Metin = {
     baslik: 'Privacy and cookies',
     aciklama: 'What data Duyguların Peşinde processes and what it doesn’t: statistics, the mailing list, cookies and your rights.',
     etiket: 'Privacy notice (KVKK)',
-    guncelleme: 'Last updated: 26 November 2026',
+    guncelleme: 'Last updated: 30 November 2026',
     bolumler: [
       {
         baslik: 'Data controller',
@@ -322,7 +322,15 @@ export const en: Metin = {
       },
       {
         baslik: 'Phone apps',
-        metin: 'The iPhone and Android apps carry the poems, photographs and sounds inside the phone; they keep no visit statistics and collect no personal data. Your settings and badges are kept only on the phone. If you turn on “Poem of the day”, the notifications are scheduled on the phone and nothing is sent to a server. To join the mailing list, the app opens this website.',
+        metin: 'The iPhone and Android apps carry the poems, photographs and sounds inside the phone and work offline; there are no accounts, no visit statistics and no ads, and no personal data is collected or shared with anyone. Your settings and badges are kept only on the phone and are deleted when you delete the app. If you turn on “Poem of the day”, the notifications are scheduled on the phone and nothing is sent to a server. To join the mailing list, or to open photo credits and Bumba Group, the app opens this website or the relevant page in the phone’s browser.',
+      },
+      {
+        baslik: 'iPhone app permissions',
+        metin: 'The app asks for one permission only, notifications, and only when you turn on “Poem of the day” in the menu, not at first launch. If you decline, the rest of the app works as before; you can turn it off at any time in the iPhone’s Settings → Duyguların Peşinde → Notifications. The app never accesses your location, camera, microphone, contacts or photo library. Saving or sharing a verse card goes through the iPhone’s own share sheet, at your choice.',
+      },
+      {
+        baslik: 'Android app permissions',
+        metin: 'Permission to post notifications (Android 13 and later) is requested only when you turn on “Poem of the day”. Two more permissions belong to the notification feature: rescheduling the notifications after the phone restarts (run at startup) and delivering them on time (keep the device awake); with notifications off they do nothing. The internet permission is used only to open outside links; the poems, photographs and sounds work offline. There is no exact alarm, location, camera, microphone, contacts or file permission. If Android’s own backup is on, your settings may be included in the phone’s Google backup; that backup never reaches us.',
       },
       {
         baslik: 'Your rights',

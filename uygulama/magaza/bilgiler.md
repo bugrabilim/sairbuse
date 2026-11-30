@@ -14,7 +14,7 @@ yapıyı App Store Connect'e yükler (`scripts/uygulama/magaza.py`). Metin deği
 | SKU | duygularinpesinde-ios |
 | Birincil kategori | Kitaplar (Books) |
 | İkincil kategori | Yaşam Tarzı (Lifestyle) |
-| Telif (Copyright) | 2008 Eylül Bitse |
+| Telif (Copyright) | 2008 Duyguların Peşinde (sitenin telifi, Standartlar 5.48) |
 | Destek adresi (Support URL) | https://duygularinpesinde.bumba.tr/hakkinda/ |
 | Pazarlama adresi (Marketing URL) | https://duygularinpesinde.bumba.tr/ |
 | Gizlilik politikası (Privacy Policy URL) | https://duygularinpesinde.bumba.tr/gizlilik/ (İngilizce: /en/privacy/) |

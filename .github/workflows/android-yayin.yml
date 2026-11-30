@@ -1,0 +1,60 @@
+name: Android yayın (AAB)
+
+# Google Play'e yüklenecek imzalı Android App Bundle'ı (AAB) üretir: site uygulama kipinde derlenir, Android
+# projesine kopyalanır, `bundleRelease` yükleme anahtarıyla imzalar. AAB indirilebilir çıktı olarak kalır; Play
+# Console'a ilk yükleme elle yapılır (kapalı test kanalı). Play App Signing açıktır: asıl imza anahtarını Google
+# tutar, burada yalnız yükleme anahtarı kullanılır.
+# Gerekli depo sırları (değerleri yalnız sahip girer): ANDROID_UPLOAD_KEYSTORE_B64 (.jks dosyasının base64'ü),
+# ANDROID_UPLOAD_KEYSTORE_PASSWORD, ANDROID_UPLOAD_KEY_ALIAS, ANDROID_UPLOAD_KEY_PASSWORD.
+# Mobil derleme yalnız elle başlar, her çalıştırma sahibine sorulur (Standartlar 5.35, "Mobil yayın").
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: android-yayin
+  cancel-in-progress: false
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci --no-audit --no-fund
+      - name: Site (uygulama kipi) ve Android projesine kopyalama
+        run: npm run uygulama:android
+      - name: Yükleme anahtarı
+        env:
+          ANAHTAR_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$ANAHTAR_B64" ]; then
+            echo "::error::ANDROID_UPLOAD_KEYSTORE_B64 sırrı yok (uygulama/README.md → Android)."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/android"
+          printf '%s' "$ANAHTAR_B64" | base64 -d > "$RUNNER_TEMP/android/yukleme.jks"
+          echo "ANDROID_UPLOAD_KEYSTORE=$RUNNER_TEMP/android/yukleme.jks" >> "$GITHUB_ENV"
+      - name: İmzalı AAB
+        working-directory: uygulama/android
+        env:
+          ANDROID_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
+          ANDROID_UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          ANDROID_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon bundleRelease
+      - name: İmza denetimi
+        run: jarsigner -verify uygulama/android/app/build/outputs/bundle/release/app-release.aab | tail -1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-aab
+          path: uygulama/android/app/build/outputs/bundle/release/app-release.aab
+      - name: Anahtarı sil
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/android"

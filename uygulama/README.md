@@ -100,6 +100,25 @@ Aynı site Android'de de uygulamanın içinde (`uygulama/android/`, Capacitor 8,
 
 Yerelde: Android Studio ile `npx cap open android`, ya da `uygulama/android` içinde `./gradlew assembleDebug`.
 
+### Google Play yayını
+
+Play Console beyanları (mağaza sayfası, görseller, uygulama içeriği, Data safety, izinler, kapalı test planı):
+`uygulama/magaza/PLAY_CONSOLE.md`; başvuru öncesi kontrol listesi: `uygulama/magaza/KONTROL_LISTESI.md`. Hesap Bumba'nın
+ortak kişisel Google Play hesabı (geliştirici adı "Bumba Group"); ilk üretim yayınından önce 12 kişiyle 14 gün kapalı test.
+
+1. **Yükleme anahtarı** (bir kez, sahip): `keytool -genkeypair -v -keystore yukleme.jks -alias yukleme -keyalg RSA
+   -keysize 2048 -validity 10000`. Dosya ve şifreler sahipte saklanır; Play App Signing açık olduğu için asıl imza
+   anahtarını Google tutar, yükleme anahtarı kaybolursa Google'dan sıfırlanır.
+2. **GitHub sırları** (yalnız sahip girer): `ANDROID_UPLOAD_KEYSTORE_B64` (`base64 -w0 yukleme.jks` çıktısı),
+   `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD`.
+3. **AAB:** GitHub → Actions → **Android yayın (AAB)** → Run workflow (her çalıştırma sahibine sorulur; Linux, ~10 dk).
+   `bundleRelease` yükleme anahtarıyla imzalar; `android-aab` çıktısı Play Console'a elle yüklenir. Anahtar dosyası iş
+   sonunda silinir.
+4. Yeni sürümde `versionCode` bir artırılır, `versionName` iOS'taki `MARKETING_VERSION` ile aynı tutulur.
+
+Play görselleri `python3 scripts/uygulama/play-gorseller.py` ile `uygulama/magaza/play/`'e üretilir (App Store ekran
+görüntüleri 9:16'ya kırpılır; simge ve öne çıkan görsel marka kitinden).
+
 ## Yerelde (Mac varsa)
 
 ```sh
