@@ -9,7 +9,8 @@ Duyguların Peşinde'nin sonraya kalan bütün işleri burada (Standartlar "Bekl
 
 ## Sahipte
 - Search Console ve Bing Webmaster: https://duygularinpesinde.bumba.tr/sitemap.xml eklenmesi (8 Kasım)
-- Google Play: hesap doğrulamasının bitmesi; sonra uygulama kaydı (`tr.bumba.duygularinpesinde`), yükleme anahtarı ve
+- Google Play: uygulamanın Play Console'da oluşturulması (paket `tr.bumba.duygularinpesinde`, ad "Duyguların Peşinde",
+  varsayılan dil Türkçe, ücretsiz), yükleme anahtarı ve
   dört GitHub sırrı, kapalı test için 12 test kullanıcısının Google adresi (depoya yazılmaz), AAB derlemesine onay
   (`android-yayin.yml`, Linux, ~10 dakika); adımlar `uygulama/magaza/PLAY_CONSOLE.md` (18 Ekim; 30 Kasım)
 - Ses kayıtları: 30 şiirden 27'sinin insan sesiyle kaydı (9 Ekim)

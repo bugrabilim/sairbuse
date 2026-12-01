@@ -180,7 +180,7 @@ Yazılan depolar (5.32): yalnız `bugrabilim/sairbuse`. Başka depoda değişikl
   `uygulama/magaza/play/`, kontrol listesi `uygulama/magaza/KONTROL_LISTESI.md` (30 Kasım 2026).
 - **Mağaza hesapları** (Standartlar "Sabit bilgiler", 5.48, 29 Kasım 2026): Apple ve Google Play hesapları bütün Bumba
   ürünleri için ortak, ürüne ayrı hesap açılmaz. Google Play Console açıldı (kişisel hesap, geliştirici adı "Bumba
-  Group"); doğrulaması sürüyor, bitene kadar gönderim sahibine sorulur; ilk üretim yayınından önce 12 kişiyle 14 gün
+  Group"; 1 Aralık 2026'da doğrulandı, uygulamayı Play'de sahip oluşturur, her gönderim sahibine sorulur); ilk üretim yayınından önce 12 kişiyle 14 gün
   kapalı test. Hesap e-postası, kimlikler, satıcı bilgisi ve test kullanıcılarının adresleri depoya yazılmaz. Mağazadaki
   telif sitenin telifidir: "2008 Duyguların Peşinde" (`metinler.json` → `telif`; 1.0'da eski telif kaldı, 1.0.1'le
   düzelir). Derleme, yükleme ve başvuru: Standartlar "Mobil yayın (iOS ve Android)"; başvurudan önce

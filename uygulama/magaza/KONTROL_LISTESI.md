@@ -29,7 +29,7 @@ sahibine maddeleriyle raporlanır; durum değişince güncellenir. Son gözden g
 
 | Madde | Durum | Nerede |
 |---|---|---|
-| Hesap | Ortak kişisel hesap; doğrulama sürüyor (sahipte) | — |
+| Hesap | Ortak kişisel hesap, 1 Aralık 2026'da doğrulandı; uygulamayı sahip oluşturur | — |
 | Paket adı | `tr.bumba.duygularinpesinde` | `build.gradle` |
 | `targetSdk` / `compileSdk` / `minSdk` | 36 / 36 / 24 | `variables.gradle` |
 | İmzalı AAB, Play App Signing | İş akışı hazır, sırlar bekleniyor (sahipte) | `android-yayin.yml`, `build.gradle` |

@@ -108,7 +108,7 @@ kararmaması (`FLAG_KEEP_SCREEN_ON`), dış bağlantıların tarayıcıda açıl
 Kişisel hesap kuralı: üretime çıkmadan önce kapalı testte en az 12 test kullanıcısı, 14 gün kesintisiz. İlk üretim
 yayınına kadar en az 3 hafta hesaplanır.
 
-1. Hesap doğrulaması (kimlik, telefon, cihaz) biter; "Uygulama oluştur" açılır (sahip).
+1. Hesap doğrulandı (1 Aralık 2026); uygulamayı sahip oluşturur: paket adı, ad, varsayılan dil Türkçe, ücretsiz.
 2. Uygulama oluşturulur (yukarıdaki tablo), mağaza sayfası, görseller ve uygulama içeriği doldurulur.
 3. Yükleme anahtarı üretilir (sahip ya da sahibin onayıyla), dört GitHub sırrı girilir (yalnız sahip):
    `ANDROID_UPLOAD_KEYSTORE_B64`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`,
