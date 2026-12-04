@@ -1,0 +1,16 @@
+{
+  "name": "In Pursuit of Emotions",
+  "short_name": "In Pursuit of Emotions",
+  "description": "An unpublished book of poems signed Eylül Bitse: 30 Turkish poems read by emotion, place and time.",
+  "lang": "en",
+  "start_url": "/en/",
+  "display": "standalone",
+  "background_color": "#0d0c0b",
+  "theme_color": "#0d0c0b",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

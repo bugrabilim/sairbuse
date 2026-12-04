@@ -106,15 +106,10 @@ Play Console beyanları (mağaza sayfası, görseller, uygulama içeriği, Data 
 `uygulama/magaza/PLAY_CONSOLE.md`; başvuru öncesi kontrol listesi: `uygulama/magaza/KONTROL_LISTESI.md`. Hesap Bumba'nın
 ortak kişisel Google Play hesabı (geliştirici adı "Bumba Group"); ilk üretim yayınından önce 12 kişiyle 14 gün kapalı test.
 
-1. **Yükleme anahtarı** (bir kez, sahip): `keytool -genkeypair -v -keystore yukleme.jks -alias yukleme -keyalg RSA
-   -keysize 2048 -validity 10000`. Dosya ve şifreler sahipte saklanır; Play App Signing açık olduğu için asıl imza
-   anahtarını Google tutar, yükleme anahtarı kaybolursa Google'dan sıfırlanır.
-2. **GitHub sırları** (yalnız sahip girer): `ANDROID_UPLOAD_KEYSTORE_B64` (`base64 -w0 yukleme.jks` çıktısı),
-   `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD`.
-3. **AAB:** GitHub → Actions → **Android yayın (AAB)** → Run workflow (her çalıştırma sahibine sorulur; Linux, ~10 dk).
-   `bundleRelease` yükleme anahtarıyla imzalar; `android-aab` çıktısı Play Console'a elle yüklenir. Anahtar dosyası iş
-   sonunda silinir.
-4. Yeni sürümde `versionCode` bir artırılır, `versionName` iOS'taki `MARKETING_VERSION` ile aynı tutulur.
+1. **İmzalı AAB merkezi yayın deposundan** (`bugrabilim/mobil-yayin`, iş akışı "Android (Play)"; Standartlar 5.50–5.52):
+   imza anahtarı ve Play sırları yalnız orada, ürün deposunda mağaza sırrı ve imza yapılandırması yok. Her çalıştırma
+   sahibine sorulur. İlk AAB'yi (hedef `yalniz-dosya`) sahip Play Console'a elle yükler; sonrakiler merkezden.
+2. `versionCode` merkezden `-PyapiNo=…` ile gelir (`build.gradle`); `versionName` iOS'taki `MARKETING_VERSION` ile aynı.
 
 Play görselleri `python3 scripts/uygulama/play-gorseller.py` ile `uygulama/magaza/play/`'e üretilir (App Store ekran
 görüntüleri 9:16'ya kırpılır; simge ve öne çıkan görsel marka kitinden).

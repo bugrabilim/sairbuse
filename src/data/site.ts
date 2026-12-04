@@ -8,8 +8,13 @@ export const SITE = {
   /** Bumba ortak e-posta listesindeki anahtar (§6) */
   liste: 'duygularin-pesinde',
   ad: 'Duyguların Peşinde',
+  /** İngilizce sayfalardaki ad (sahibinin kararı, 4 Aralık 2026; Standartlar 5.59 "Sabit bilgiler"). Alan adı değişmez. */
+  adEn: 'In Pursuit of Emotions',
   /** Şiirlerin imzası. Değiştirmek için tek yer burası. */
   sair: 'Eylül Bitse',
   aciklama:
     'Bir şiir kitabı olacaktı, basılamadı. 2008–2021 arasında İstanbul’un vapurlarında, adalarında, sokaklarında yazılmış şiirler; duygu, yer ve zaman üzerinden okunmak için.',
 };
+
+/** Sayfanın dilindeki site adı: Türkçede "Duyguların Peşinde", İngilizcede "In Pursuit of Emotions" */
+export const siteAdi = (dil: 'tr' | 'en') => (dil === 'en' ? SITE.adEn : SITE.ad);

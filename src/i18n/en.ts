@@ -8,7 +8,7 @@ export const en: Metin = {
     aciklama:
       'It was meant to be a book of poems, but it was never published. Poems written between 2008 and 2021 on the ferries, islands and streets of Istanbul, to be read by emotion, place and time.',
     ozet:
-      'Duyguların Peşinde (In Pursuit of Emotions) is the home of 30 poems signed Eylül Bitse. They were written between 2008 and 2021 in Istanbul (Moda, Kalkedon, Cihangir, the Princes’ Islands, the Eminönü ferry), in İzmir, in Söğüt near Marmaris and in Paris, and can be read by emotion, place and time. The poems are in Turkish.',
+      'In Pursuit of Emotions (Duyguların Peşinde in Turkish) is the home of 30 poems signed Eylül Bitse. They were written between 2008 and 2021 in Istanbul (Moda, Kalkedon, Cihangir, the Princes’ Islands, the Eminönü ferry), in İzmir, in Söğüt near Marmaris and in Paris, and can be read by emotion, place and time. The poems are in Turkish.',
   },
   ust: {
     icerigeGec: 'Skip to content',
@@ -24,13 +24,13 @@ export const en: Metin = {
     altMenu: 'Footer menu',
     ozet: (n: number) => `${n} poems, to be read by emotion, place and time.`,
     ilkSiir: 'First poem:',
-    telif: (kurulus: string) => `© ${kurulus} Duyguların Peşinde. All rights reserved.`,
+    telif: (kurulus: string) => `© ${kurulus} In Pursuit of Emotions. All rights reserved.`,
     haklar: 'Rights',
     hukuk: 'Legal',
     gizlilik: 'Privacy Policy',
     listeAydinlatma: 'Mailing List Privacy Notice',
     cerezPolitikasi: 'Cookie Policy',
-    rozetBaslik: 'Bumba Life, part of Bumba Group',
+    rozetBaslik: 'In Pursuit of Emotions is a Bumba Life product.',
     rozetAlt: 'A Bumba Life product',
     sosyal: 'Bumba Group on social media',
     uygulama: 'Get the iPhone app',
@@ -225,9 +225,9 @@ export const en: Metin = {
     sssBaslik: 'Questions',
     sss: [
       {
-        soru: 'What is Duyguların Peşinde?',
+        soru: 'What is In Pursuit of Emotions?',
         cevap:
-          'Duyguların Peşinde (In Pursuit of Emotions) is the home of 30 poems signed Eylül Bitse, written between 2008 and 2021. They were meant to be a book that was never published; here they are read by emotion, place and time.',
+          'In Pursuit of Emotions (Duyguların Peşinde in Turkish) is the home of 30 poems signed Eylül Bitse, written between 2008 and 2021. They were meant to be a book that was never published; here they are read by emotion, place and time.',
       },
       {
         soru: 'Who wrote the poems?',
@@ -284,7 +284,7 @@ export const en: Metin = {
   },
   gizlilik: {
     baslik: 'Privacy and cookies',
-    aciklama: 'What data Duyguların Peşinde processes and what it doesn’t: statistics, the mailing list, cookies and your rights.',
+    aciklama: 'What data In Pursuit of Emotions processes and what it doesn’t: statistics, the mailing list, cookies and your rights.',
     etiket: 'Privacy notice (KVKK)',
     guncelleme: 'Last updated: 30 November 2026',
     bolumler: [

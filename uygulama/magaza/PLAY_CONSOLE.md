@@ -9,7 +9,7 @@ bilgisi, test kullanıcılarının adresleri ve anahtarlar buraya yazılmaz.
 | Alan | Değer |
 |---|---|
 | Hesap | Bumba'nın ortak Google Play hesabı (kişisel hesap, geliştirici adı "Bumba Group") |
-| Uygulama adı | Duyguların Peşinde |
+| Uygulama adı | Duyguların Peşinde (İngilizce mağaza sayfasında: In Pursuit of Emotions; sahibinin kararı, 4 Aralık 2026) |
 | Paket adı | `tr.bumba.duygularinpesinde` (gönderildikten sonra değişmez) |
 | Varsayılan dil | Türkçe (tr-TR); ek dil İngilizce (en-GB) |
 | Uygulama mı oyun mu | Uygulama |
@@ -20,7 +20,7 @@ bilgisi, test kullanıcılarının adresleri ve anahtarlar buraya yazılmaz.
 | Gizlilik politikası | https://duygularinpesinde.bumba.tr/gizlilik/ (İngilizce: /en/privacy/; iPhone ve Android izinleri ayrı bölümlerde) |
 | Sürüm | `versionName` 1.0.1, `versionCode` 2 (`uygulama/android/app/build.gradle`; iOS'la aynı sürüm numarası) |
 | SDK | `minSdk` 24, `compileSdk` 36, `targetSdk` 36 (`uygulama/android/variables.gradle`) |
-| Yayın biçimi | İmzalı AAB (`.github/workflows/android-yayin.yml`), Play App Signing açık |
+| Yayın biçimi | İmzalı AAB, merkezi yayın deposundan (`bugrabilim/mobil-yayin`, "Android (Play)"; Standartlar 5.52), Play App Signing açık |
 
 ## Mağaza sayfası (Store listing)
 
@@ -32,7 +32,7 @@ Ad en çok 30, kısa açıklama en çok 80, tam açıklama en çok 4000 karakter
 - Tam açıklama: `metinler.json` → `diller.tr.aciklama` (App Store'daki açıklamanın aynısı; 1209 karakter).
 
 **English (UK)**
-- Title: Duyguların Peşinde
+- Title: In Pursuit of Emotions
 - Short description (67): 30 poems written in Istanbul. Follow an emotion, a place or a date.
 - Full description: `metinler.json` → `diller.en.aciklama` (same as the App Store; 1445 characters).
 
@@ -110,11 +110,10 @@ yayınına kadar en az 3 hafta hesaplanır.
 
 1. Hesap doğrulandı (1 Aralık 2026); uygulamayı sahip oluşturur: paket adı, ad, varsayılan dil Türkçe, ücretsiz.
 2. Uygulama oluşturulur (yukarıdaki tablo), mağaza sayfası, görseller ve uygulama içeriği doldurulur.
-3. Yükleme anahtarı üretilir (sahip ya da sahibin onayıyla), dört GitHub sırrı girilir (yalnız sahip):
-   `ANDROID_UPLOAD_KEYSTORE_B64`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`,
-   `ANDROID_UPLOAD_KEY_PASSWORD`. Anahtar dosyası sahipte saklanır; kaybolursa Google'dan sıfırlanır.
-4. "Android yayın (AAB)" iş akışı çalıştırılır (her çalıştırma sahibine sorulur; Linux, ~10 dakika), `android-aab`
-   çıktısı indirilir.
+3. Ürün deposuna derleme tarifi (`mobil/derleme.json`) yazılır; imza anahtarı ve Play sırları yalnız merkezi yayın
+   deposundadır, ürün deposuna konmaz.
+4. Merkezi yayın deposunun "Android (Play)" iş akışı hedef `yalniz-dosya` ile çalıştırılır (her çalıştırma sahibine
+   sorulur; Linux), imzalı AAB indirilir.
 5. Kapalı test kanalı açılır, AAB elle yüklenir (ilk yüklemede Play App Signing onaylanır), test kullanıcılarının
    Google adresleri bir listeye girilir (adresler depoya yazılmaz), geri bildirim adresi bilgi@bumbagroup.com.
 6. 14 gün kesintisiz test; sonra "Üretime erişim" başvurusu (Play'in test sorularına cevaplar: kaç kişi denedi, ne

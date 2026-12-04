@@ -31,7 +31,7 @@ export const tr = {
     gizlilik: 'Gizlilik Politikası',
     listeAydinlatma: 'E-posta Listesi Aydınlatma Metni',
     cerezPolitikasi: 'Çerez Politikası',
-    rozetBaslik: 'Bumba Life, bir Bumba Group kolu',
+    rozetBaslik: 'Duyguların Peşinde bir Bumba Life ürünüdür.',
     rozetAlt: 'Bir Bumba Life ürünü',
     sosyal: 'Bumba Group sosyal medyada',
     uygulama: "App Store'dan indir",

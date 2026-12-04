@@ -4,15 +4,17 @@ Duyguların Peşinde'nin sonraya kalan bütün işleri burada (Standartlar "Bekl
 
 ## Sahibe sorular
 - Uygulama 1.0.1 mobil derlemesi (`ios-yayin.yml`, macOS, yaklaşık 15 dakika) çalıştırılsın mı? (25 Kasım)
-- Mobil hazırlık (PR): Play beyanları, imzalı AAB iş akışı, gizlilikte platform bölümleri ve mağaza telifi main'e
-  birleştirilip sunucuya basılsın mı? Gizlilik sayfası değiştiği için Play'e gönderimden önce canlıda olmalı (30 Kasım)
+- PR #50 (İngilizce ad "In Pursuit of Emotions", Play beyanları, gizlilikte platform bölümleri, mağaza telifi) main'e
+  birleştirilip sunucuya basılsın mı? (30 Kasım; 4 Aralık)
+- Standartlar 5.50–5.53: iOS'un mağaza iş akışları (`ios-yayin`, `ios-magaza`, `ios-inceleme`, `ios-durum`) ve GitHub'daki
+  App Store sırları ürün deposundan kaldırılıp merkezi yayın deposuna (`mobil/derleme.json`) geçilsin mi, yoksa 1.0.1
+  bu depodan çıktıktan sonra mı? (4 Aralık)
 
 ## Sahipte
 - Search Console ve Bing Webmaster: https://duygularinpesinde.bumba.tr/sitemap.xml eklenmesi (8 Kasım)
 - Google Play: uygulamanın Play Console'da oluşturulması (paket `tr.bumba.duygularinpesinde`, ad "Duyguların Peşinde",
-  varsayılan dil Türkçe, ücretsiz), yükleme anahtarı ve
-  dört GitHub sırrı, kapalı test için 12 test kullanıcısının Google adresi (depoya yazılmaz), AAB derlemesine onay
-  (`android-yayin.yml`, Linux, ~10 dakika); adımlar `uygulama/magaza/PLAY_CONSOLE.md` (18 Ekim; 30 Kasım)
+  varsayılan dil Türkçe, ücretsiz), kapalı test için 12 test kullanıcısının Google adresi (depoya yazılmaz), merkezi
+  yayın deposunda AAB derlemesine onay; adımlar `uygulama/magaza/PLAY_CONSOLE.md` (18 Ekim; 30 Kasım; 4 Aralık)
 - Ses kayıtları: 30 şiirden 27'sinin insan sesiyle kaydı (9 Ekim)
 - Tarihsiz üç şiire (Aklımda, Sana bakarken, Karantina Günleri 1'in tarihi var ama yeri yok) tarih ve yer, biliniyorsa (Ekim 2026)
 - "Karantina Günleri 2"nin metni (Drive'da başlığı var, metni yok; Ekim 2026)

@@ -7,7 +7,8 @@ android {
         applicationId "tr.bumba.duygularinpesinde"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
+        // Yapı numarası merkezi yayın deposundan gelir (-PyapiNo=…; Standartlar 5.52); yerelde 2
+        versionCode((project.findProperty("yapiNo") ?: "2") as Integer)
         versionName "1.0.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -16,24 +17,8 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // Yükleme anahtarı (Play App Signing: asıl imza anahtarını Google tutar, biz yalnız yükleme anahtarıyla imzalarız).
-    // Değerler yalnız GitHub sırlarında; "Android yayın (AAB)" iş akışı ortam değişkenleriyle verir. Değişken yoksa
-    // yayın yapısı imzasız kalır; yerel ve denetim (hata ayıklama) derlemeleri etkilenmez.
-    signingConfigs {
-        if (System.getenv("ANDROID_UPLOAD_KEYSTORE")) {
-            yukleme {
-                storeFile file(System.getenv("ANDROID_UPLOAD_KEYSTORE"))
-                storePassword System.getenv("ANDROID_UPLOAD_KEYSTORE_PASSWORD")
-                keyAlias System.getenv("ANDROID_UPLOAD_KEY_ALIAS")
-                keyPassword System.getenv("ANDROID_UPLOAD_KEY_PASSWORD")
-            }
-        }
-    }
     buildTypes {
         release {
-            if (System.getenv("ANDROID_UPLOAD_KEYSTORE")) {
-                signingConfig signingConfigs.yukleme
-            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

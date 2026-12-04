@@ -44,6 +44,13 @@ Yazılan depolar (5.32): yalnız `bugrabilim/sairbuse`. Başka depoda değişikl
   şiirinin yeri "Burgazada" yazılır, adresi `/siir/2011-10-24-burgazada/` (eski `…-antigoni` adresleri ve paylaşım
   görselleri `nginx.conf`'ta 301 ile yönlenir). Yalnız şiirin kendi dizesinde ("Antigoni’de yemek yiyen bir kedi") geçer; dizeye dokunulmaz (sahibinin kararı, 25 Kasım 2026).
   23.06.2009 Cihangir şiirindeki "Uların içi kanlanıyor" yazıldığı gibi kalır (sahibinin kararı, 25 Kasım 2026).
+- **İngilizce ad "In Pursuit of Emotions"** (sahibinin kararı, 4 Aralık 2026, ana altyapı oturumu aracılığıyla; Standartlar
+  5.59 "Sabit bilgiler"): Türkçe sayfada ad "Duyguların Peşinde" kalır, İngilizce sayfada "In Pursuit of Emotions";
+  alan adı değişmez. Tek yerden `SITE.adEn`, dile göre `siteAdi(dil)` (`src/data/site.ts`): başlık, logo (damla
+  Emotions'ın i'sinde), telif ("© 2008 In Pursuit of Emotions. All rights reserved."), imza cümlesi ("In Pursuit of
+  Emotions is a Bumba Life product."), paylaşım başlıkları ve görselleri, JSON-LD (`alternateName` öbür dildeki ad),
+  `/en/site.webmanifest`, llms.txt, App Store ve Play'in İngilizce mağaza adı (`metinler.json` → `diller.en.ad`).
+  Telefondaki uygulama adı "Duyguların Peşinde" kalır.
 - **Kuruluş yılı 2008** (sahibinin kararı, 22 Kasım 2026, ana altyapı oturumu aracılığıyla): `SITE.kurulus`;
   Hakkında'nın sonunda, JSON-LD `foundingDate` ve llms.txt'de.
 - Şiirlerin tüm hakları saklıdır; lisans yok. Şiirler çevrilmez: İngilizce sayfalarda Türkçe kalır, `lang="tr"`.
@@ -174,8 +181,8 @@ Yazılan depolar (5.32): yalnız `bugrabilim/sairbuse`. Başka depoda değişikl
   `MainActivity.java` → `DizinYonlendirici` (istek Capacitor'a gitmeden adres dosya adına çevrilir). Ekran açık kalır
   (`FLAG_KEEP_SCREEN_ON`). Tam saatli alarm izni kaldırıldı (Play politikası; Günün şiiri yaklaşık 09.00).
   `npm run uygulama:android`; denetim `.github/workflows/android.yml` (APK + emülatörde deneme; yalnız elle, her çalıştırma sahibine sorulur, Linux).
-  Google Play yayını: imzalı AAB `.github/workflows/android-yayin.yml` (yalnız elle, her çalıştırma sahibine sorulur; yükleme
-  anahtarı dört GitHub sırrında, Play App Signing açık), beyanlar `uygulama/magaza/PLAY_CONSOLE.md` (mağaza sayfası, Data
+  Google Play yayını: imzalı AAB merkezi yayın deposundan (`bugrabilim/mobil-yayin`, Standartlar 5.50–5.52; ürün deposunda
+  imza ve mağaza sırrı yok, `versionCode` `-PyapiNo`'dan; her çalıştırma sahibine sorulur), beyanlar `uygulama/magaza/PLAY_CONSOLE.md` (mağaza sayfası, Data
   safety "veri toplanmıyor", IARC, izinler, kapalı test planı), görseller `scripts/uygulama/play-gorseller.py` →
   `uygulama/magaza/play/`, kontrol listesi `uygulama/magaza/KONTROL_LISTESI.md` (30 Kasım 2026).
 - **Mağaza hesapları** (Standartlar "Sabit bilgiler", 5.48, 29 Kasım 2026): Apple ve Google Play hesapları bütün Bumba
@@ -218,14 +225,14 @@ Yazılan depolar (5.32): yalnız `bugrabilim/sairbuse`. Başka depoda değişikl
 
 **Hedef sorgular:** "Duyguların Peşinde", "Eylül Bitse şiirleri", "İstanbul şiirleri", "Moda şiiri", "Kadıköy
 şiiri", "vapur şiiri", "aşk şiiri", "özlem şiiri", "hüzünlü şiirler", "ayrılık şiiri", "Burgazada şiiri",
-"Turkish poems Istanbul".
+"Turkish poems Istanbul", "In Pursuit of Emotions".
 
-**Sayfa başlıkları ve açıklamaları** (kaynak: `src/i18n/*.ts`; İngilizce başlıklarda "(In Pursuit of Emotions)"
-eki, şiirlerde "· poem by Eylül Bitse"):
+**Sayfa başlıkları ve açıklamaları** (kaynak: `src/i18n/*.ts`; başlığın sonunda sayfanın dilindeki site adı: Türkçede
+"— Duyguların Peşinde", İngilizcede "— In Pursuit of Emotions"; şiirlerde "· poem by Eylül Bitse"):
 
 | Sayfa | TR başlık / açıklama | EN başlık / açıklama |
 |---|---|---|
-| Ana sayfa | Duyguların Peşinde / `site.aciklama` | Duyguların Peşinde — In Pursuit of Emotions / `site.aciklama` |
+| Ana sayfa | Duyguların Peşinde / `site.aciklama` | In Pursuit of Emotions / `site.aciklama` |
 | Bütün şiirler | Bütün şiirler / "30 şiir, yazıldıkları sırayla." | All poems / "30 poems in the order they were written. The poems are in Turkish." |
 | Şiir | ad ya da ilk mısra… / "ilk mısra — tarih – yer" | … · poem by Eylül Bitse / "A poem in Turkish by Eylül Bitse: “…” (tarih – yer)." |
 | Duygu | Aşk… / "Aşk üzerine N şiir. Rengi pembe; …" | Love… / "N poems of love. Its colour is pink, …" |

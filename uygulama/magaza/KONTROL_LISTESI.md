@@ -32,7 +32,7 @@ sahibine maddeleriyle raporlanır; durum değişince güncellenir. Son gözden g
 | Hesap | Ortak kişisel hesap, 1 Aralık 2026'da doğrulandı; uygulamayı sahip oluşturur | — |
 | Paket adı | `tr.bumba.duygularinpesinde` | `build.gradle` |
 | `targetSdk` / `compileSdk` / `minSdk` | 36 / 36 / 24 | `variables.gradle` |
-| İmzalı AAB, Play App Signing | İş akışı hazır, sırlar bekleniyor (sahipte) | `android-yayin.yml`, `build.gradle` |
+| İmzalı AAB, Play App Signing | Merkezi yayın deposundan; ürün deposunda imza ve sır yok, `versionCode` `yapiNo`'dan | `build.gradle`, `mobil/derleme.json` (yazılacak) |
 | Mağaza sayfası iki dilde | Hazır | `PLAY_CONSOLE.md` |
 | Görseller | Hazır (simge, öne çıkan görsel, 1080 × 1920 ekranlar) | `play/`, `scripts/uygulama/play-gorseller.py` |
 | Uygulama içeriği, IARC, hedef kitle | Cevaplar hazır | `PLAY_CONSOLE.md` |
@@ -40,4 +40,4 @@ sahibine maddeleriyle raporlanır; durum değişince güncellenir. Son gözden g
 | İzinler | Yalnız olağan izinler; tam saatli alarm çıkarıldı | `AndroidManifest.xml`, `PLAY_CONSOLE.md` |
 | Asgari işlev | Paketli, çevrimdışı, yerel özellikler | `PLAY_CONSOLE.md` |
 | Kapalı test | 12 kişi, 14 gün; adresler sahipten (depoya yazılmaz) | `PLAY_CONSOLE.md` |
-| Mobil derleme | Yalnız elle, her çalıştırma sahibine sorulur | `android.yml`, `android-yayin.yml` |
+| Mobil derleme | Yalnız elle, her çalıştırma sahibine sorulur | `android.yml`, merkezi yayın deposu |

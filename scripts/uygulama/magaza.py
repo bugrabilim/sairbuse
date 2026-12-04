@@ -111,7 +111,7 @@ def _():
     var = {x['attributes']['locale']: x for x in api('GET', f'/v1/appInfos/{BILGI}/appInfoLocalizations')['data']}
     for dil, yerler in DILLER.items():
         m = METIN['diller'][dil]
-        oz = {'name': METIN['ad'], 'subtitle': m['altBaslik'], 'privacyPolicyUrl': m['gizlilik']}
+        oz = {'name': m.get('ad', METIN['ad']), 'subtitle': m['altBaslik'], 'privacyPolicyUrl': m['gizlilik']}
         for yer in yerler:
             if yer in var:
                 api('PATCH', f'/v1/appInfoLocalizations/{var[yer]["id"]}', nesne('appInfoLocalizations', var[yer]['id'], oz))
