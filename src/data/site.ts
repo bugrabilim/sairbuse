@@ -16,5 +16,6 @@ export const SITE = {
     'Bir şiir kitabı olacaktı, basılamadı. 2008–2021 arasında İstanbul’un vapurlarında, adalarında, sokaklarında yazılmış şiirler; duygu, yer ve zaman üzerinden okunmak için.',
 };
 
-/** Sayfanın dilindeki site adı: Türkçede "Duyguların Peşinde", İngilizcede "In Pursuit of Emotions" */
-export const siteAdi = (dil: 'tr' | 'en') => (dil === 'en' ? SITE.adEn : SITE.ad);
+/** Sayfanın dilindeki site adı: Türkçede "Duyguların Peşinde", İngilizcede "In Pursuit of Emotions". Yalnız web sitesi:
+ *  telefon uygulamasının adı her dilde "Duyguların Peşinde" kalır (sahibinin kararı, 5 Aralık 2026). */
+export const siteAdi = (dil: 'tr' | 'en') => (dil === 'en' && import.meta.env.PUBLIC_UYGULAMA !== '1' ? SITE.adEn : SITE.ad);

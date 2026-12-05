@@ -9,7 +9,7 @@ bilgisi, test kullanıcılarının adresleri ve anahtarlar buraya yazılmaz.
 | Alan | Değer |
 |---|---|
 | Hesap | Bumba'nın ortak Google Play hesabı (kişisel hesap, geliştirici adı "Bumba Group") |
-| Uygulama adı | Duyguların Peşinde (İngilizce mağaza sayfasında: In Pursuit of Emotions; sahibinin kararı, 4 Aralık 2026) |
+| Uygulama adı | Duyguların Peşinde (iki dilde de; İngilizce ad yalnız web sitesinde, sahibinin kararı, 5 Aralık 2026) |
 | Paket adı | `tr.bumba.duygularinpesinde` (gönderildikten sonra değişmez) |
 | Varsayılan dil | Türkçe (tr-TR); ek dil İngilizce (en-GB) |
 | Uygulama mı oyun mu | Uygulama |
@@ -32,7 +32,7 @@ Ad en çok 30, kısa açıklama en çok 80, tam açıklama en çok 4000 karakter
 - Tam açıklama: `metinler.json` → `diller.tr.aciklama` (App Store'daki açıklamanın aynısı; 1209 karakter).
 
 **English (UK)**
-- Title: In Pursuit of Emotions
+- Title: Duyguların Peşinde
 - Short description (67): 30 poems written in Istanbul. Follow an emotion, a place or a date.
 - Full description: `metinler.json` → `diller.en.aciklama` (same as the App Store; 1445 characters).
 
