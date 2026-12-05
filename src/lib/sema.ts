@@ -1,6 +1,6 @@
 // Sayfaların JSON-LD yapılandırılmış verisi (Bumba Genel Standartlar §2). Her sayfada kuruluş, site ve şair;
 // sayfa türüne göre ek olarak şiir (CreativeWork), koleksiyon, kırıntı yolu ve sık sorulanlar.
-import { SITE } from '../data/site';
+import { SITE, siteAdi } from '../data/site';
 import { BUMBA_SOSYAL } from '../data/sosyal';
 import { metin, sayfaYolu, type Dil } from '../i18n';
 import { ad, ilkMisra, siirYolu, yerGrubu, type Siir } from './siirler';
@@ -17,7 +17,8 @@ export function ortakSema(dil: Dil): Sema[] {
     {
       '@type': 'Organization',
       '@id': `${KOK}/#kurulus`,
-      name: SITE.ad,
+      name: siteAdi(dil),
+      alternateName: siteAdi(dil === 'en' ? 'tr' : 'en'),
       url: tam(sayfaYolu('ana', dil)),
       logo: tam('/icon-512.png'),
       email: 'bilgi@bumbagroup.com',
@@ -33,8 +34,8 @@ export function ortakSema(dil: Dil): Sema[] {
     {
       '@type': 'WebSite',
       '@id': `${KOK}/#site`,
-      name: SITE.ad,
-      alternateName: 'In Pursuit of Emotions',
+      name: siteAdi(dil),
+      alternateName: siteAdi(dil === 'en' ? 'tr' : 'en'),
       url: tam(sayfaYolu('ana', dil)),
       description: metin(dil).site.aciklama,
       inLanguage: ['tr', 'en'],

@@ -7,7 +7,8 @@ android {
         applicationId "tr.bumba.duygularinpesinde"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
+        // Yapı numarası merkezi yayın deposundan gelir (-PyapiNo=…; Standartlar 5.52); yerelde 2
+        versionCode((project.findProperty("yapiNo") ?: "2") as Integer)
         versionName "1.0.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

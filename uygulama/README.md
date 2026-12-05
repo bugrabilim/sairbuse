@@ -100,6 +100,20 @@ Aynı site Android'de de uygulamanın içinde (`uygulama/android/`, Capacitor 8,
 
 Yerelde: Android Studio ile `npx cap open android`, ya da `uygulama/android` içinde `./gradlew assembleDebug`.
 
+### Google Play yayını
+
+Play Console beyanları (mağaza sayfası, görseller, uygulama içeriği, Data safety, izinler, kapalı test planı):
+`uygulama/magaza/PLAY_CONSOLE.md`; başvuru öncesi kontrol listesi: `uygulama/magaza/KONTROL_LISTESI.md`. Hesap Bumba'nın
+ortak kişisel Google Play hesabı (geliştirici adı "Bumba Group"); ilk üretim yayınından önce 12 kişiyle 14 gün kapalı test.
+
+1. **İmzalı AAB merkezi yayın deposundan** (`bugrabilim/mobil-yayin`, iş akışı "Android (Play)"; Standartlar 5.50–5.52):
+   imza anahtarı ve Play sırları yalnız orada, ürün deposunda mağaza sırrı ve imza yapılandırması yok. Her çalıştırma
+   sahibine sorulur. İlk AAB'yi (hedef `yalniz-dosya`) sahip Play Console'a elle yükler; sonrakiler merkezden.
+2. `versionCode` merkezden `-PyapiNo=…` ile gelir (`build.gradle`); `versionName` iOS'taki `MARKETING_VERSION` ile aynı.
+
+Play görselleri `python3 scripts/uygulama/play-gorseller.py` ile `uygulama/magaza/play/`'e üretilir (App Store ekran
+görüntüleri 9:16'ya kırpılır; simge ve öne çıkan görsel marka kitinden).
+
 ## Yerelde (Mac varsa)
 
 ```sh

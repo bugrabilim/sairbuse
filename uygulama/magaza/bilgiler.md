@@ -9,12 +9,12 @@ yapıyı App Store Connect'e yükler (`scripts/uygulama/magaza.py`). Metin deği
 
 | Alan | Değer |
 |---|---|
-| Ad | Duyguların Peşinde |
+| Ad | Duyguların Peşinde (İngilizce: In Pursuit of Emotions; sahibinin kararı, 4 Aralık 2026) |
 | Paket kimliği (Bundle ID) | `tr.bumba.duygularinpesinde` |
 | SKU | duygularinpesinde-ios |
 | Birincil kategori | Kitaplar (Books) |
 | İkincil kategori | Yaşam Tarzı (Lifestyle) |
-| Telif (Copyright) | 2008 Eylül Bitse |
+| Telif (Copyright) | 2008 Duyguların Peşinde (sitenin telifi, Standartlar 5.48) |
 | Destek adresi (Support URL) | https://duygularinpesinde.bumba.tr/hakkinda/ |
 | Pazarlama adresi (Marketing URL) | https://duygularinpesinde.bumba.tr/ |
 | Gizlilik politikası (Privacy Policy URL) | https://duygularinpesinde.bumba.tr/gizlilik/ (İngilizce: /en/privacy/) |
@@ -53,13 +53,15 @@ Bir şiir kitabı olacaktı, basılamadı. Duyguların Peşinde, Eylül Bitse im
 
 ## English (UK)
 
+**Name (30):** In Pursuit of Emotions
+
 **Subtitle (30):** Poems written in Istanbul
 
 **Promotional text (170):** An unpublished book of poems: 30 poems written between 2008 and 2021 on the ferries, islands and streets of Istanbul. Follow an emotion, a place or a date.
 
 **Description:**
 
-It was meant to be a book of poems, but it was never published. Duyguların Peşinde (In Pursuit of Emotions) brings 30 poems signed Eylül Bitse to your phone, written between 2008 and 2021 on the ferries, islands and streets of Istanbul, and in İzmir, Paris and Söğüt.
+It was meant to be a book of poems, but it was never published. In Pursuit of Emotions (Duyguların Peşinde in Turkish) brings 30 poems signed Eylül Bitse to your phone, written between 2008 and 2021 on the ferries, islands and streets of Istanbul, and in İzmir, Paris and Söğüt.
 
 The poems are not read page by page. You follow an emotion, a place or a date:
 

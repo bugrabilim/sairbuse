@@ -25,7 +25,7 @@ import { CEREZ_SURUMU } from '../data/cerez';
 import { gercekYer } from '../data/yerler';
 import { sesli, tumSiirler, yerGrubu } from '../lib/siirler';
 import { APP_STORE, MAGAZA_GORUNUR, UYGULAMA } from '../data/uygulama';
-import { SITE } from '../data/site';
+import { SITE, siteAdi } from '../data/site';
 import { DUYGULAR, duyguAdi, duyguStili, type Duygu } from '../data/duygular';
 import { DILLER, OG_YEREL, dilBul, duyguYolu, karsilik, kucuk, metin, sayfaYolu } from '../i18n';
 import { kirintiSema, ortakSema, type Sema } from '../lib/sema';
@@ -64,9 +64,9 @@ const {
   sema = [],
   kirinti,
 } = Astro.props;
-// İngilizce sayfalarda sitenin İngilizce adı da başlıkta: iki dilin başlıkları birbirinden ayrılsın
-const siteAdi = dil === 'en' ? `${SITE.ad} (In Pursuit of Emotions)` : SITE.ad;
-const tamBaslik = baslik ? `${baslik} — ${siteAdi}` : dil === 'en' ? `${SITE.ad} — In Pursuit of Emotions` : SITE.ad;
+// Sayfanın dilindeki site adı: İngilizce sayfalarda "In Pursuit of Emotions" (sahibinin kararı, 4 Aralık 2026)
+const adi = siteAdi(dil);
+const tamBaslik = baslik ? `${baslik} — ${adi}` : adi;
 const kanonik = new URL(yol, Astro.site);
 const gorselUrl = new URL(gorsel, Astro.site);
 const umami = import.meta.env.PUBLIC_UMAMI_ID || SITE.umami;
@@ -113,7 +113,7 @@ const jsonLd = noindex
     }
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="manifest" href={dil === 'en' ? '/en/site.webmanifest' : '/site.webmanifest'} />
     {/* iPhone'da Safari'nin kendi "uygulamayı aç / indir" şeridi; uygulama App Store'a girince */}
     {MAGAZA_GORUNUR && <meta name="apple-itunes-app" content={`app-id=${APP_STORE.kimlik}`} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -123,7 +123,7 @@ const jsonLd = noindex
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={OG_YEREL[dil]} />
     <meta property="og:locale:alternate" content={OG_YEREL[obur]} />
-    <meta property="og:site_name" content={SITE.ad} />
+    <meta property="og:site_name" content={adi} />
     <meta property="og:title" content={tamBaslik} />
     <meta property="og:description" content={aciklama} />
     <meta property="og:url" content={kanonik} />

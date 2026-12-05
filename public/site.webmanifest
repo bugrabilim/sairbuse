@@ -1,6 +1,7 @@
 {
   "name": "Duyguların Peşinde",
   "short_name": "Duyguların Peşinde",
+  "lang": "tr",
   "description": "Eylül Bitse imzalı, basılamamış bir şiir kitabı: duygu, yer ve zaman üzerinden okunan 30 şiir.",
   "start_url": "/",
   "display": "standalone",

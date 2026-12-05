@@ -4,7 +4,7 @@ import PaylasMenusu from '../components/PaylasMenusu.astro';
 import SiirFotosu from '../components/SiirFotosu.astro';
 import { DUYGULAR, duyguAdi, duyguIlgi, renkAdi, type Duygu } from '../data/duygular';
 import { dilBul, duyguYolu, metin, siirSayisi, yerAdi, yerde } from '../i18n';
-import { SITE } from '../data/site';
+import { siteAdi } from '../data/site';
 import {
   ad,
   anaDuygu,
@@ -77,8 +77,8 @@ const takvim = tum
   }));
 ---
 
-<Temel sahne sema={[{ '@type': 'WebPage', name: SITE.ad, description: m.site.ozet, inLanguage: dil, isPartOf: { '@id': 'https://duygularinpesinde.bumba.tr/#site' } }]}>
-  <h1 class="gorunmez">{SITE.ad}</h1>
+<Temel sahne sema={[{ '@type': 'WebPage', name: siteAdi(dil), description: m.site.ozet, inLanguage: dil, isPartOf: { '@id': 'https://duygularinpesinde.bumba.tr/#site' } }]}>
+  <h1 class="gorunmez">{siteAdi(dil)}</h1>
 
   <section class="sahne vitrin" aria-label={m.ana.vitrinAria}>
     {
@@ -306,7 +306,7 @@ const takvim = tum
     </ul>
   </section>
 
-  <div class="ana-paylas"><PaylasMenusu baslik={SITE.ad} aciklama={m.site.aciklama} /></div>
+  <div class="ana-paylas"><PaylasMenusu baslik={siteAdi(dil)} aciklama={m.site.aciklama} /></div>
 </Temel>
 
 <script is:inline define:vars={{ takvim, ozel: m.ozelGunler, bugunMetin }}>

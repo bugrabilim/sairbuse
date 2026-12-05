@@ -2,7 +2,7 @@
 import Temel from '../layouts/Temel.astro';
 import SayfaSahnesi from '../components/SayfaSahnesi.astro';
 import GizlilikMetni from '../components/GizlilikMetni.astro';
-import { SITE } from '../data/site';
+import { SITE, siteAdi } from '../data/site';
 import { DUYGULAR, duyguAdi, renkAdi } from '../data/duygular';
 import { FOTOGRAFLAR } from '../data/fotograflar';
 import { ORTAM_KAYITLARI, ORTAM_LISANS, ORTAM_YAZAR, commonsAdresi } from '../data/ortam-sesleri';
@@ -35,7 +35,7 @@ function sayfasi(yol: string) {
   sema={[sssSema(m.sss)]}
   kirinti={[{ ad: m.baslik, yol: sayfaYolu('hakkinda', dil) }]}
 >
-  <SayfaSahnesi foto="sayfa-hakkinda" duygu="karanlik" etiket={SITE.ad} baslik={m.baslik} paylas={{ baslik: `${m.baslik} · ${SITE.ad}`, aciklama: m.aciklama }} />
+  <SayfaSahnesi foto="sayfa-hakkinda" duygu="karanlik" etiket={siteAdi(dil)} baslik={m.baslik} paylas={{ baslik: `${m.baslik} · ${siteAdi(dil)}`, aciklama: m.aciklama }} />
   <article class="sayfa hakkinda">
     <p>{m.giris1}</p>
     <p>{m.giris2}</p>

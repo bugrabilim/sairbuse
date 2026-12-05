@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import satori from 'satori';
 import sharp from 'sharp';
-import { SITE } from '../data/site';
+import { SITE, siteAdi } from '../data/site';
 import { duyguAdi, type Duygu } from '../data/duygular';
 import { DAMLA, DAMLA_YOLU, logoParcalari } from '../data/logo';
 import { buyuk, type Dil } from '../i18n';
@@ -159,7 +159,7 @@ export async function siirGorseli(s: Siir, dil: Dil = 'tr'): Promise<Uint8Array>
       [
         // Logo (damla şiirin duygusunun renginde) ve duygunun adı
         h('div', { display: 'flex', alignItems: 'center' }, [
-          logoSatiri(...logoParcalari(SITE.ad), 36, d.gece),
+          logoSatiri(...logoParcalari(siteAdi(dil)), 36, d.gece),
           h('div', { display: 'flex', width: 1, height: 26, background: `${YAZI}55`, margin: '0 20px' }),
           etiket(buyuk(duyguAdi(d, dil), dil), d.gece),
         ]),
@@ -224,8 +224,9 @@ export async function siteGorseli(acilis?: Siir, dil: Dil = 'tr'): Promise<Uint8
         etiket(`${SITE.sair.toLocaleUpperCase('tr')} · 2008–2021`),
         // Logo iki satır; damla hüznün sarısı (açılış şiiri)
         h('div', { display: 'flex', flexDirection: 'column' }, [
-          h('div', { display: 'flex', fontFamily: FRAUNCES, fontWeight: 300, fontSize: 112, lineHeight: 1, letterSpacing: -0.015 * 112 }, 'Duyguların'),
-          h('div', { display: 'flex', marginTop: 4 }, [logoSatiri('Peş', 'nde', 112, '#ebcb52', -0.015)]),
+          // İngilizce görselde "In Pursuit of / Emotions" (damla Emotions'ın i'sinde)
+          h('div', { display: 'flex', fontFamily: FRAUNCES, fontWeight: 300, fontSize: 112, lineHeight: 1, letterSpacing: -0.015 * 112 }, dil === 'en' ? 'In Pursuit of' : 'Duyguların'),
+          h('div', { display: 'flex', marginTop: 4 }, [dil === 'en' ? logoSatiri('Emot', 'ons', 112, '#ebcb52', -0.015) : logoSatiri('Peş', 'nde', 112, '#ebcb52', -0.015)]),
           h(
             'div',
             { display: 'flex', fontFamily: CORMORANT, fontStyle: 'italic', fontSize: 36, color: SOLUK, marginTop: 22 },

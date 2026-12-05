@@ -31,7 +31,7 @@ export const tr = {
     gizlilik: 'Gizlilik Politikası',
     listeAydinlatma: 'E-posta Listesi Aydınlatma Metni',
     cerezPolitikasi: 'Çerez Politikası',
-    rozetBaslik: 'Bumba Life, bir Bumba Group kolu',
+    rozetBaslik: 'Duyguların Peşinde bir Bumba Life ürünüdür.',
     rozetAlt: 'Bir Bumba Life ürünü',
     sosyal: 'Bumba Group sosyal medyada',
     uygulama: "App Store'dan indir",
@@ -289,7 +289,7 @@ export const tr = {
     baslik: 'Gizlilik ve çerezler',
     aciklama: 'Duyguların Peşinde hangi verileri işler, hangilerini işlemez: istatistik, e-posta listesi, çerezler ve haklarınız.',
     etiket: 'KVKK aydınlatma metni',
-    guncelleme: 'Son güncelleme: 26 Kasım 2026',
+    guncelleme: 'Son güncelleme: 30 Kasım 2026',
     bolumler: [
       {
         baslik: 'Veri sorumlusu',
@@ -325,7 +325,15 @@ export const tr = {
       },
       {
         baslik: 'Telefon uygulaması',
-        metin: 'iPhone ve Android uygulaması şiirleri, fotoğrafları ve sesleri telefonun içinde taşır; ziyaret istatistiği tutmaz ve kişisel veri toplamaz. Tercihleriniz ve kazanım rozetleriniz yalnız telefonda tutulur. “Günün şiiri” bildirimini açarsanız bildirimler telefonda zamanlanır, sunucuya bilgi gitmez. E-posta listesine katılmak için uygulama bu siteyi açar.',
+        metin: 'iPhone ve Android uygulaması şiirleri, fotoğrafları ve sesleri telefonun içinde taşır, internetsiz çalışır; üyelik yok, ziyaret istatistiği ve reklam yok, kişisel veri toplanmaz ve kimseyle paylaşılmaz. Tercihleriniz ve kazanım rozetleriniz yalnız telefonda tutulur, uygulamayı silince silinir. “Günün şiiri” bildirimini açarsanız bildirimler telefonda zamanlanır, sunucuya bilgi gitmez. E-posta listesine katılmak, fotoğraf künyelerine ve Bumba Group’a gitmek için uygulama bu siteyi ya da ilgili sayfayı telefonun tarayıcısında açar.',
+      },
+      {
+        baslik: 'iPhone uygulamasının izinleri',
+        metin: 'Uygulama yalnız bildirim izni ister; o da menüdeki “Günün şiiri”ni açtığınızda, ilk açılışta değil. İzni vermezseniz uygulamanın geri kalanı aynen çalışır; izni iPhone’un Ayarlar → Duyguların Peşinde → Bildirimler bölümünden her an kapatabilirsiniz. Konum, kamera, mikrofon, rehber ya da fotoğraf arşivine erişilmez. Mısra kartını kaydetmek ya da paylaşmak iPhone’un kendi paylaşım ekranından, sizin seçiminizle olur.',
+      },
+      {
+        baslik: 'Android uygulamasının izinleri',
+        metin: 'Bildirim gönderme izni (Android 13 ve sonrası) yalnız “Günün şiiri”ni açtığınızda istenir. Telefon yeniden başladığında bildirimleri yeniden planlamak (açılışta çalışma) ve bildirimin zamanında gelmesi (cihazı uyanık tutma) için iki izin daha bildirim özelliğine bağlıdır; bildirimi kapatırsanız iş görmezler. İnternet izni yalnız dış bağlantıları açmak içindir; şiirler, fotoğraflar ve sesler internetsiz çalışır. Tam saatli alarm, konum, kamera, mikrofon, rehber ya da dosya izni yoktur. Android’in kendi yedeği açıksa tercihleriniz telefonun Google yedeğine girebilir; bu yedek bize gelmez.',
       },
       {
         baslik: 'Haklarınız',

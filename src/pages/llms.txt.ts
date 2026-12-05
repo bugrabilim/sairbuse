@@ -12,7 +12,7 @@ export const GET: APIRoute = async () => {
   const tr = metin('tr');
   const en = metin('en');
   const satirlar = [
-    `# ${SITE.ad}`,
+    `# ${SITE.ad} (English: ${SITE.adEn})`,
     '',
     `> ${tr.site.ozet}`,
     '',
@@ -20,7 +20,8 @@ export const GET: APIRoute = async () => {
     '',
     `Şair: ${SITE.sair}. Şiirlerin tüm hakları saklıdır; alıntı yaparken şiirin adını ve bağlantısını verin, şiirin tamamını kopyalamayın.`,
     `Poet: ${SITE.sair}. All rights to the poems are reserved; when quoting, give the poem's title and link rather than reproducing it in full.`,
-    `Site ${SITE.ad}, bir Bumba Life ürünüdür (Bumba Group, https://bumbagroup.com). İletişim: bilgi@bumbagroup.com`,
+    `${SITE.ad} bir Bumba Life ürünüdür (Bumba Group, https://bumbagroup.com). İletişim: bilgi@bumbagroup.com`,
+    `${SITE.adEn} is a Bumba Life product (Bumba Group, https://bumbagroup.com). Contact: bilgi@bumbagroup.com`,
     `Kuruluş / Founded: ${SITE.kurulus}`,
     `Son güncelleme / Last updated: ${new Date().toISOString().slice(0, 10)}`,
     '',

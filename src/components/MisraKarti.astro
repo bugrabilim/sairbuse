@@ -2,7 +2,7 @@
 // Seçilen mısralardan Instagram/WhatsApp hikâyesi boyutunda (1080×1920) bir kart üretir.
 // Kart tarayıcıda, sitenin kendi yazı tipleriyle ve şiirin fotoğrafıyla çizilir; hiçbir veri dışarı gönderilmez.
 import { getImage } from 'astro:assets';
-import { SITE } from '../data/site';
+import { SITE, siteAdi } from '../data/site';
 import { ad, anaDuygu, basliksiz, imza, type Siir } from '../lib/siirler';
 import { gorsel, kunye, siirFotografi } from '../lib/foto';
 import { duyguAdi } from '../data/duygular';
@@ -37,7 +37,7 @@ const kartFotosu = foto ? await getImage({ src: gorsel(foto), width: 1080, forma
   data-baslik={basliksiz(siir) ? '' : ad(siir)}
   data-imza={imza(siir, dil) || m.genel.tarihsiz}
   data-sair={SITE.sair}
-  data-site={SITE.ad}
+  data-site={siteAdi(dil)}
   data-adres={`duygularinpesinde.bumba.tr${siirYoluDil(siir.id, dil)}`}
   data-metin={JSON.stringify(yazilar)}
   data-dosya={`${siir.id}-misra.png`}
