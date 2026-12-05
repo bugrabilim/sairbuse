@@ -49,8 +49,9 @@ Yazılan depolar (5.32): yalnız `bugrabilim/sairbuse`. Başka depoda değişikl
   alan adı değişmez. Tek yerden `SITE.adEn`, dile göre `siteAdi(dil)` (`src/data/site.ts`): başlık, logo (damla
   Emotions'ın i'sinde), telif ("© 2008 In Pursuit of Emotions. All rights reserved."), imza cümlesi ("In Pursuit of
   Emotions is a Bumba Life product."), paylaşım başlıkları ve görselleri, JSON-LD (`alternateName` öbür dildeki ad),
-  `/en/site.webmanifest`, llms.txt, App Store ve Play'in İngilizce mağaza adı (`metinler.json` → `diller.en.ad`).
-  Telefondaki uygulama adı "Duyguların Peşinde" kalır.
+  `/en/site.webmanifest`, llms.txt, marka kitinde `logo-en*.svg`. Yalnız web: mobil uygulamanın adı (App Store, Play,
+  ana ekran, uygulamanın İngilizce arayüzü) iki dilde "Duyguların Peşinde" kalır (sahibinin kararı, 5 Aralık 2026;
+  `siteAdi` uygulama derlemesinde Türkçe adı verir).
 - **Kuruluş yılı 2008** (sahibinin kararı, 22 Kasım 2026, ana altyapı oturumu aracılığıyla): `SITE.kurulus`;
   Hakkında'nın sonunda, JSON-LD `foundingDate` ve llms.txt'de.
 - Şiirlerin tüm hakları saklıdır; lisans yok. Şiirler çevrilmez: İngilizce sayfalarda Türkçe kalır, `lang="tr"`.
