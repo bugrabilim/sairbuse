@@ -4,11 +4,6 @@ Duyguların Peşinde'nin sonraya kalan bütün işleri burada (Standartlar "Bekl
 
 ## Sahibe sorular
 - Uygulama 1.0.1 mobil derlemesi (`ios-yayin.yml`, macOS, yaklaşık 15 dakika) çalıştırılsın mı? (25 Kasım)
-- PR #50 (İngilizce ad "In Pursuit of Emotions", Play beyanları, gizlilikte platform bölümleri, mağaza telifi) main'e
-  birleştirilip sunucuya basılsın mı? (30 Kasım; 4 Aralık)
-- Standartlar 5.50–5.53: iOS'un mağaza iş akışları (`ios-yayin`, `ios-magaza`, `ios-inceleme`, `ios-durum`) ve GitHub'daki
-  App Store sırları ürün deposundan kaldırılıp merkezi yayın deposuna (`mobil/derleme.json`) geçilsin mi, yoksa 1.0.1
-  bu depodan çıktıktan sonra mı? (4 Aralık)
 
 ## Sahipte
 - Search Console ve Bing Webmaster: https://duygularinpesinde.bumba.tr/sitemap.xml eklenmesi (8 Kasım)
@@ -28,6 +23,9 @@ Duyguların Peşinde'nin sonraya kalan bütün işleri burada (Standartlar "Bekl
   (`ios-inceleme.yml` → `yapi-degistir`) (4 Kasım)
 - Google Play: hesap açılınca Play Console'u `PLAY_CONSOLE.md`'ye göre doldur, AAB'yi kapalı teste yükle, 14 günü izle,
   üretim başvurusundan önce `KONTROL_LISTESI.md`'yi sahibine raporla (30 Kasım)
+- Standartlar 5.50–5.53: 1.0.1 App Store'a çıktıktan sonra iOS mağaza iş akışlarını (`ios-yayin`, `ios-magaza`,
+  `ios-inceleme`, `ios-durum`) kaldır, `mobil/derleme.json` yaz, App Store sırlarının silinmesini sahibine bildir
+  (sahibinin kararı, 5 Aralık 2026)
 - Yağmurlu cam, vapur salınımı gibi küçük dokunuşlar: öneri, sahibinin kararını bekliyor (PLAN.md §10.3)
 
 ## Başkasında
