@@ -65,7 +65,7 @@ function agac(satirlar, boyut, aralik, renk) {
 }
 
 /** Satori'nin yer tutucu <image>'ını damla yoluna çevirir; çerçeveyi yazıya sıkıştırır. */
-async function logo(satirlar, { boyut = 100, aralik = -0.01, yazi, damla, en, boy }) {
+async function logo(satirlar, { boyut = 100, aralik = -0.01, yazi, damla, en, boy, yukseklik }) {
   let svg = await satori(agac(satirlar, boyut, aralik, yazi), { width: en, height: boy, fonts: FONTLAR });
   svg = svg.replace(/<image\b[^>]*?x="([\d.]+)"[^>]*?y="([\d.]+)"[^>]*?width="([\d.]+)"[^>]*?height="([\d.]+)"[^>]*?\/>/g, (_, x, y, w) => {
     const o = +w / 100;
@@ -78,7 +78,8 @@ async function logo(satirlar, { boyut = 100, aralik = -0.01, yazi, damla, en, bo
   const x = -info.trimOffsetLeft - pay;
   const y = -info.trimOffsetTop - pay;
   const w = info.width + 2 * pay;
-  const hh = info.height + 2 * pay;
+  // yukseklik: İngilizce logo Türkçesiyle aynı yükseklikte (alt uzantısı olmayan harfler kutuyu kısaltmasın)
+  const hh = yukseklik ?? info.height + 2 * pay;
   return svg.replace(/^<svg[^>]*>/, `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${hh}" viewBox="${x} ${y} ${w} ${hh}">`) + '\n';
 }
 
@@ -93,6 +94,17 @@ await writeFile(join(HEDEF, 'logo-koyu.svg'), await logo(YATAY, { ...KOYU, en: 1
 // İki satırlı hâli sitenin paylaşım görselinde (og/site.jpg) kullanılıyor
 await writeFile(join(HEDEF, 'logo-dikey.svg'), await logo(DIKEY, { ...ACIK, aralik: -0.015, en: 700, boy: 260 }));
 await writeFile(join(HEDEF, 'logo-dikey-koyu.svg'), await logo(DIKEY, { ...KOYU, aralik: -0.015, en: 700, boy: 260 }));
+
+// İngilizce ad (sahibinin kararı, 4 Aralık 2026): "In Pursuit of Emotions", damla Emotions'ın i'sinde; İngilizce sayfalar
+const YATAY_EN = [['In Pursuit of Emot', 'ons']];
+const DIKEY_EN = ['In Pursuit of', ['Emot', 'ons']];
+const boyu = async (dosya) => +(await readFile(join(HEDEF, dosya), 'utf8')).match(/height="([\d.]+)"/)[1];
+const YB = await boyu('logo.svg');
+const DB = await boyu('logo-dikey.svg');
+await writeFile(join(HEDEF, 'logo-en.svg'), await logo(YATAY_EN, { ...ACIK, en: 1300, boy: 160, yukseklik: YB }));
+await writeFile(join(HEDEF, 'logo-en-koyu.svg'), await logo(YATAY_EN, { ...KOYU, en: 1300, boy: 160, yukseklik: YB }));
+await writeFile(join(HEDEF, 'logo-en-dikey.svg'), await logo(DIKEY_EN, { ...ACIK, aralik: -0.015, en: 800, boy: 260, yukseklik: DB }));
+await writeFile(join(HEDEF, 'logo-en-dikey-koyu.svg'), await logo(DIKEY_EN, { ...KOYU, aralik: -0.015, en: 800, boy: 260, yukseklik: DB }));
 
 // Kare işaret ve simgeler: sitenin kendi dosyaları (scripts/simgeler.mjs üretir)
 await copyFile(join(KOK, 'public/favicon.svg'), join(HEDEF, 'isaret.svg'));
